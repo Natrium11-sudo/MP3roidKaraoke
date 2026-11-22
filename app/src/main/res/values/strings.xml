@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">mp3roid Karaoke</string>
+    <string name="search_hint">Suche nach Karaoke-Songs…</string>
+    <string name="search_button_desc">Suchen</string>
+    <string name="mic_desc">Mikrofon</string>
+    <string name="no_results">Keine sicheren Karaoke-Ergebnisse gefunden.</string>
+    <string name="loading">Lade…</string>
+    <string name="error_network">Netzwerkfehler. Bitte versuche es erneut.</string>
+    <string name="blocked_shorts">YouTube Shorts sind blockiert.</string>
+    <string name="back">Zurück</string>
+    <string name="rotate">Bild drehen</string>
+    <string name="pause">Pause</string>
+    <string name="play">Abspielen</string>
+    <string name="rewind">10 Sekunden zurück</string>
+    <string name="forward">10 Sekunden vorspulen</string>
+</resources>

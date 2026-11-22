@@ -1,0 +1,6 @@
+# Copy this file to "local.properties" in the project root and set the path
+# to your Android SDK. The file is not committed.
+#
+# Windows example: sdk.dir=C\:\\Users\\NAME\\AppData\\Local\\Android\\Sdk
+# macOS example:   sdk.dir=/Users/NAME/Library/Android/sdk
+sdk.dir=/path/to/Android/Sdk

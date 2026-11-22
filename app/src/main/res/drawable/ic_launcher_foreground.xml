@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- Plattenrand -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M54,24 a30,30 0 1,0 0,60 a30,30 0 1,0 0,-60"
+        android:strokeColor="#40FFFFFF"
+        android:strokeWidth="2.5" />
+
+    <!-- Pegel-Balken -->
+    <path
+        android:fillColor="#FFFFB74D"
+        android:pathData="M34,56 h10 v18 h-10 z" />
+    <path
+        android:fillColor="#FFFFB74D"
+        android:pathData="M49,34 h10 v40 h-10 z" />
+    <path
+        android:fillColor="#FFFFB74D"
+        android:pathData="M64,46 h10 v28 h-10 z" />
+</vector>

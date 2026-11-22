@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/playerRoot"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#000000"
+    android:keepScreenOn="true">
+
+    <!-- ExoPlayer zeichnet direkt auf die Surface. Durch setFixedSize() und
+         die Ausrichtungs-Umschaltung bleibt das Seitenverhaeltnis des
+         Originalvideos erhalten - das Bild wird nie gestreckt. -->
+    <SurfaceView
+        android:id="@+id/surfaceView"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
+
+    <ProgressBar
+        android:id="@+id/progressBar"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:indeterminateTint="@color/neon_cyan" />
+
+    <TextView
+        android:id="@+id/errorText"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:text="Video wird geladen…"
+        android:textColor="@color/text_secondary"
+        android:visibility="gone" />
+
+    <ImageButton
+        android:id="@+id/backButton"
+        android:layout_width="48dp"
+        android:layout_height="48dp"
+        android:layout_gravity="top|start"
+        android:layout_margin="12dp"
+        android:background="@drawable/bg_circle"
+        android:contentDescription="@string/back"
+        android:src="@drawable/ic_back" />
+
+    <!-- Bild zwischen Hoch- und Querformat umschalten -->
+    <ImageButton
+        android:id="@+id/rotateButton"
+        android:layout_width="48dp"
+        android:layout_height="48dp"
+        android:layout_gravity="top|end"
+        android:layout_margin="12dp"
+        android:background="@drawable/bg_circle"
+        android:contentDescription="@string/rotate"
+        android:src="@drawable/ic_rotate" />
+
+    <!--
+         Steuerleiste: 10 Sekunden zurueck, Pause/Play, 10 Sekunden vor.
+         Die Leiste blendet sich nach ein paar Sekunden selbst aus, damit sie
+         das Karaoke-Video nicht verdeckt.
+    -->
+    <LinearLayout
+        android:id="@+id/controlsBar"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom|center_horizontal"
+        android:layout_marginBottom="24dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <ImageButton
+            android:id="@+id/rewindButton"
+            android:layout_width="56dp"
+            android:layout_height="56dp"
+            android:layout_margin="6dp"
+            android:background="@drawable/bg_circle"
+            android:contentDescription="@string/rewind"
+            android:padding="10dp"
+            android:scaleType="fitCenter"
+            android:src="@drawable/ic_rewind" />
+
+        <ImageButton
+            android:id="@+id/playPauseButton"
+            android:layout_width="72dp"
+            android:layout_height="72dp"
+            android:layout_margin="6dp"
+            android:background="@drawable/bg_circle_large"
+            android:contentDescription="@string/pause"
+            android:padding="14dp"
+            android:scaleType="fitCenter"
+            android:src="@drawable/ic_pause" />
+
+        <ImageButton
+            android:id="@+id/forwardButton"
+            android:layout_width="56dp"
+            android:layout_height="56dp"
+            android:layout_margin="6dp"
+            android:background="@drawable/bg_circle"
+            android:contentDescription="@string/forward"
+            android:padding="10dp"
+            android:scaleType="fitCenter"
+            android:src="@drawable/ic_forward" />
+    </LinearLayout>
+</FrameLayout>
