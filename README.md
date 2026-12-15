@@ -1,5 +1,7 @@
 # mp3roid Karaoke
 
+[![Downloads](https://img.shields.io/github/downloads/Natrium11-sudo/MP3roidKaraoke/total?label=Downloads)](https://github.com/Natrium11-sudo/MP3roidKaraoke/releases)
+
 <p align="center">
   <img src="app/src/main/res/drawable-nodpi/mp3roid_karaoke_logo.png" width="180" alt="mp3roid Karaoke logo">
 </p>
