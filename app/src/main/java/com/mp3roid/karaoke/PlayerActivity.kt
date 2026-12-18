@@ -313,11 +313,6 @@ class PlayerActivity : Activity() {
         if (hasFocus) enterImmersiveMode()
     }
 
-    override fun onWindowFocusChanged(hasFocus: Boolean) {
-        super.onWindowFocusChanged(hasFocus)
-        if (hasFocus) enterImmersiveMode()
-    }
-
     override fun onConfigurationChanged(newConfig: android.content.res.Configuration) {
         super.onConfigurationChanged(newConfig)
         // Nach dem Drehen des Geraets die Surface neu berechnen.
