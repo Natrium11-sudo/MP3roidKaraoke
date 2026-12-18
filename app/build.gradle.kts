@@ -56,6 +56,7 @@ android {
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
+        isCoreLibraryDesugaringEnabled = true
     }
 
     buildFeatures {
@@ -83,13 +84,11 @@ dependencies {
 
     // NewPipeExtractor: extracts the direct, playable stream URL from the
     // YouTube player API - the same library NewPipe itself uses.
-    implementation(files("libs/newpipeextractor.jar"))
+    // Updated to a current release so YouTube's changed player/stream
+    // endpoints keep working (see https://github.com/TeamNewPipe/NewPipeExtractor).
+    implementation("com.github.teamnewpipe:NewPipeExtractor:v0.27.1")
 
-    // Runtime dependencies of NewPipeExtractor (all FOSS).
-    implementation(files("libs/nanojson.jar"))
-    implementation(files("libs/jsoup.jar"))
-    implementation(files("libs/jsr305.jar"))
-    implementation(files("libs/protobuf-javalite.jar"))
-    implementation(files("libs/rhino.jar"))
-    implementation(files("libs/rhino-engine.jar"))
+    // Core library desugaring is required by NewPipeExtractor on Android
+    // with a minSdk below 33.
+    coreLibraryDesugaring("com.android.tools:desugar_jdk_libs_nio:2.1.5")
 }

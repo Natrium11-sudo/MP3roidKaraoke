@@ -224,7 +224,7 @@ class PlayerActivity : Activity() {
         var extractor: StreamExtractor? = null
         try {
             val service = YoutubeService(0)
-            extractor = service.getStreamExtractor(watchUrl)
+            extractor = service.getStreamExtractor(service.getStreamLHFactory().fromUrl(watchUrl))
             extractor.fetchPage()
 
             // Progressive Streams enthalten Ton und Bild in einer Datei.
@@ -306,6 +306,11 @@ class PlayerActivity : Activity() {
                 or View.SYSTEM_UI_FLAG_FULLSCREEN
                 or View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY
             )
+    }
+
+    override fun onWindowFocusChanged(hasFocus: Boolean) {
+        super.onWindowFocusChanged(hasFocus)
+        if (hasFocus) enterImmersiveMode()
     }
 
     override fun onWindowFocusChanged(hasFocus: Boolean) {
