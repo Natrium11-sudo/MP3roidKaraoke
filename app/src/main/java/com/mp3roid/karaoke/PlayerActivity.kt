@@ -239,7 +239,16 @@ class PlayerActivity : Activity() {
                 ?: usable.maxByOrNull { it.getHeight() }
 
             Log.d("PlayerActivity", "Gewaehlt: ${best?.getResolution()} ${best?.getCodec()}")
-            return best?.url
+            if (best?.url != null) return best.url
+
+            // YouTube liefert oft keine progressiven Streams mehr, sondern
+            // nur adaptive Formate (HLS/DASH). HLS kann ExoPlayer direkt
+            // abspielen und enthaelt Ton und Bild.
+            val hls = extractor.hlsUrl
+            if (!hls.isNullOrBlank()) return hls
+
+            val dash = extractor.dashMpdUrl
+            return dash
         } catch (e: Exception) {
             Log.e("PlayerActivity", "Stream-Extraktion fehlgeschlagen", e)
             return null

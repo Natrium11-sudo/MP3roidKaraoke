@@ -80,6 +80,7 @@ dependencies {
     implementation(libs.androidx.media3.exoplayer)
     implementation(libs.androidx.media3.common)
     implementation(libs.androidx.media3.datasource)
+    implementation("androidx.media3:media3-exoplayer-hls:1.11.1")
     implementation(libs.gson)
 
     // NewPipeExtractor: extracts the direct, playable stream URL from the
