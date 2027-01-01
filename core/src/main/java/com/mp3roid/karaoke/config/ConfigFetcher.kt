@@ -9,10 +9,6 @@ import java.net.URL
 
 object ConfigFetcher {
 
-    // Host this JSON file yourself (e.g. GitHub Raw, Firebase, your own server)
-    // and update the stream provider URLs there without rebuilding the APK.
-    // Leer lassen = kein Remote-Update; es gelten die Defaults unten.
-    // Beispiel: "https://raw.githubusercontent.com/<USER>/<REPO>/main/config.json"
     private const val CONFIG_URL = ""
 
     private const val PREFS_NAME = "karaoke_config"
@@ -20,7 +16,6 @@ object ConfigFetcher {
     private const val KEY_BACKUP = "backup_provider_url"
     private const val KEY_VERSION = "cipher_patch_version"
 
-    // Sensible defaults (Invidious latest_version endpoint)
     private const val DEFAULT_PROVIDER = "https://yewtu.be/latest_version?id="
     private const val DEFAULT_BACKUP = "https://invidious.nerdvpn.de/latest_version?id="
 

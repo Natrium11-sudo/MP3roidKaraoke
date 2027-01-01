@@ -9,8 +9,6 @@ import java.net.URL
 
 /**
  * Minimaler HTTP-Downloader fuer den NewPipeExtractor.
- * NewPipeExtractor braucht genau das, was die YouTube-Player-API erwartet:
- * Desktop-User-Agent, Accept-Language und korrekte Header-Weitergabe.
  */
 class SimpleDownloader : Downloader() {
 

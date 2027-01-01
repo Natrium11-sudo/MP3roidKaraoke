@@ -11,17 +11,14 @@ import android.widget.ProgressBar
 import android.widget.TextView
 import androidx.media3.common.MediaItem
 import androidx.media3.common.Player
-import androidx.media3.datasource.DefaultHttpDataSource
 import androidx.media3.exoplayer.ExoPlayer
-import androidx.media3.exoplayer.source.DefaultMediaSourceFactory
+import com.mp3roid.karaoke.playback.KaraokePlayerFactory
+import com.mp3roid.karaoke.playback.StreamResolver
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-import org.schabi.newpipe.extractor.services.youtube.YoutubeService
-import org.schabi.newpipe.extractor.stream.StreamExtractor
-import org.schabi.newpipe.extractor.stream.VideoStream
 
 class PlayerActivity : Activity() {
 
@@ -106,14 +103,6 @@ class PlayerActivity : Activity() {
         scope.launch { playVideo(videoId) }
     }
 
-    /**
-     * Passt die Surflaeche exakt an das Seitenverhaeltnis des Originalvideos an.
-     *
-     * Die Surface erhaelt genau die Groesse, bei der das Video vollstaendig
-     * in die verfuegbare Flaeche passt ("fit"). Der Compositor skaliert den
-     * Puffer anschliessend mittig in die View-Flaeche - das Bild wird daher
-     * weder gestreckt noch abgeschnitten.
-     */
     private fun computeSurfaceSize() {
         val viewW = surfaceView.width
         val viewH = surfaceView.height
@@ -131,9 +120,6 @@ class PlayerActivity : Activity() {
         Log.d("PlayerActivity", "Videoformat ${videoWidth}x$videoHeight -> Surface ${w}x$h")
     }
 
-    // ------------------------------------------------------------ Steuerung
-
-/** Pausiert bzw. setzt die Wiedergabe fort. */
     private fun togglePlayPause() {
         val exo = player ?: return
         if (exo.isPlaying) {
@@ -147,7 +133,6 @@ class PlayerActivity : Activity() {
         showControls()
     }
 
-    /** Springt um [deltaMs] Millisekunden vor (positiv) oder zurueck (negativ). */
     private fun seekBy(deltaMs: Long) {
         val exo = player ?: return
         val duration = exo.duration
@@ -160,7 +145,6 @@ class PlayerActivity : Activity() {
         showControls()
     }
 
-    /** Zeigt die Steuerleiste und blendet sie nach kurzer Zeit wieder aus. */
     private fun showControls() {
         controlsBar.removeCallbacks(hideControlsRunnable)
         controlsBar.visibility = View.VISIBLE
@@ -174,7 +158,6 @@ class PlayerActivity : Activity() {
         }.start()
     }
 
-    /** Passt das Symbol an den aktuellen Wiedergabezustand an. */
     private fun updatePlayPauseIcon() {
         val playing = player?.isPlaying == true
         playPauseButton.setImageResource(
@@ -184,14 +167,12 @@ class PlayerActivity : Activity() {
             getString(if (playing) R.string.pause else R.string.play)
     }
 
-    /** Wechselt zwischen Hoch- und Querformat. */
     private fun toggleOrientation() {
         portrait = !portrait
         requestedOrientation =
             if (portrait) ActivityInfo.SCREEN_ORIENTATION_PORTRAIT
             else ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE
         Log.d("PlayerActivity", "Ausrichtung: ${if (portrait) "Hochformat" else "Querformat"}")
-        // Nach dem Umbau die Surface neu berechnen.
         surfaceView.postDelayed({ computeSurfaceSize() }, 400)
     }
 
@@ -199,7 +180,9 @@ class PlayerActivity : Activity() {
         progressBar.visibility = View.VISIBLE
         errorText.visibility = View.GONE
 
-        val streamUrl = withContext(Dispatchers.IO) { extractStreamUrl(videoId) }
+        val streamUrl = withContext(Dispatchers.IO) {
+            StreamResolver.extractStreamUrl(videoId) { message -> Log.d("PlayerActivity", message) }
+        }
 
         if (streamUrl.isNullOrBlank()) {
             withContext(Dispatchers.Main) {
@@ -214,59 +197,9 @@ class PlayerActivity : Activity() {
         withContext(Dispatchers.Main) { setupPlayer(streamUrl) }
     }
 
-    /**
-     * Holt die direkte Video-URL aus der YouTube-Player-API.
-     * NewPipeExtractor entschluesselt dabei automatisch Signatur und Token,
-     * deshalb liefert das eine echte, direkt abspielbare URL.
-     */
-    private fun extractStreamUrl(videoId: String): String? {
-        val watchUrl = "https://www.youtube.com/watch?v=$videoId"
-        var extractor: StreamExtractor? = null
-        try {
-            val service = YoutubeService(0)
-            extractor = service.getStreamExtractor(service.getStreamLHFactory().fromUrl(watchUrl))
-            extractor.fetchPage()
-
-            // Progressive Streams enthalten Ton und Bild in einer Datei.
-            val streams: List<VideoStream> = extractor.videoStreams
-            Log.d("PlayerActivity", "Gefundene Video-Streams: ${streams.size}")
-
-            val usable = streams.filter { !it.url.isNullOrBlank() }
-            // Nicht-video-only bevorzugen (hat Ton), dann hoechste Aufloesung.
-            val best = usable
-                .filter { !it.isVideoOnly }
-                .maxByOrNull { it.getHeight() }
-                ?: usable.maxByOrNull { it.getHeight() }
-
-            Log.d("PlayerActivity", "Gewaehlt: ${best?.getResolution()} ${best?.getCodec()}")
-            if (best?.url != null) return best.url
-
-            // YouTube liefert oft keine progressiven Streams mehr, sondern
-            // nur adaptive Formate (HLS/DASH). HLS kann ExoPlayer direkt
-            // abspielen und enthaelt Ton und Bild.
-            val hls = extractor.hlsUrl
-            if (!hls.isNullOrBlank()) return hls
-
-            val dash = extractor.dashMpdUrl
-            return dash
-        } catch (e: Exception) {
-            Log.e("PlayerActivity", "Stream-Extraktion fehlgeschlagen", e)
-            return null
-        }
-    }
-
     private fun setupPlayer(url: String) {
-        val httpFactory = DefaultHttpDataSource.Factory()
-            .setUserAgent(
-                "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 " +
-                    "(KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
-            )
-            .setDefaultRequestProperties(mapOf("Referer" to "https://www.youtube.com/"))
-
         player?.release()
-        player = ExoPlayer.Builder(this)
-            .setMediaSourceFactory(DefaultMediaSourceFactory(httpFactory))
-            .build()
+        player = KaraokePlayerFactory.create(this)
             .also { exo ->
                 surfaceView.visibility = View.VISIBLE
                 exo.setVideoSurfaceHolder(surfaceView.holder)
@@ -324,7 +257,6 @@ class PlayerActivity : Activity() {
 
     override fun onConfigurationChanged(newConfig: android.content.res.Configuration) {
         super.onConfigurationChanged(newConfig)
-        // Nach dem Drehen des Geraets die Surface neu berechnen.
         surfaceView.postDelayed({ computeSurfaceSize() }, 400)
     }
 

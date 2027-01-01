@@ -73,6 +73,8 @@ configurations.all {
 }
 
 dependencies {
+    implementation(project(":core"))
+    implementation(project(":playback"))
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.lifecycle.runtime.ktx)
     implementation(libs.androidx.lifecycle.viewmodel.ktx)
