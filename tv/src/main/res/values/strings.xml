@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">mp3roid Karaoke TV</string>
+    <string name="search_hint">Song suchen …</string>
+    <string name="search">Suchen</string>
+    <string name="results_title">Suchergebnisse</string>
+    <string name="queue_title">Warteschlange</string>
+    <string name="pairing_loading">Kopplung wird vorbereitet …</string>
+    <string name="pairing_info">Kopplung: %1$s:%2$d · Code: %3$s</string>
+    <string name="pairing_error">Kopplung: %1$s:%2$d · Code: %3$s (Serverfehler: %4$s)</string>
+    <string name="now_playing">Jetzt: %1$s</string>
+    <string name="nothing_playing">Keine Warteschlange. Suche einen Song und füge ihn hinzu.</string>
+    <string name="previous">Zurück</string>
+    <string name="next">Weiter</string>
+    <string name="play_fullscreen">Vollbild abspielen</string>
+    <string name="remove_current">Aktuellen entfernen</string>
+    <string name="clear_queue">Alles leeren</string>
+    <string name="added_to_queue">Zur Warteschlange hinzugefügt: %1$s</string>
+    <string name="no_results">Keine sicheren Karaoke-Ergebnisse gefunden.</string>
+    <string name="searching">Suche läuft …</string>
+    <string name="error_network">Video konnte nicht geladen werden.</string>
+    <string name="pause">Pause</string>
+    <string name="play">Abspielen</string>
+    <string name="rewind">10 s zurück</string>
+    <string name="forward">10 s vor</string>
+    <string name="queue_removed">Song entfernt.</string>
+</resources>
