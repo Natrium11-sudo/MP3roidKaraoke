@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">mp3roid Karaoke Begleitung</string>
+    <string name="hint_host">TV-IP (z. B. 192.168.1.50)</string>
+    <string name="hint_port">Port</string>
+    <string name="hint_code">Kopplungscode</string>
+    <string name="pair">Koppeln</string>
+    <string name="pairing">Kopplung läuft …</string>
+    <string name="paired_ok">Gekoppelt.</string>
+    <string name="paired_saved">Kopplung gespeichert.</string>
+    <string name="paired_failed">Kopplung fehlgeschlagen: %1$s</string>
+    <string name="pair_invalid_input">Bitte IP und gültigen Port eingeben.</string>
+    <string name="pair_need_code">Bitte den Code vom TV eingeben.</string>
+    <string name="pair_expired">Kopplung abgelaufen. Bitte neu koppeln.</string>
+    <string name="not_paired">Nicht gekoppelt. IP, Port und Code vom TV eingeben.</string>
+    <string name="search_hint">Song suchen …</string>
+    <string name="search">Suchen</string>
+    <string name="searching">Suche läuft …</string>
+    <string name="results_title">Suchergebnisse</string>
+    <string name="results_count">%1$d Treffer</string>
+    <string name="no_results">Keine sicheren Karaoke-Ergebnisse gefunden.</string>
+    <string name="queue_title">Warteschlange (tippen = abspielen, lange drücken = entfernen)</string>
+    <string name="current_none">Kein Song aktiv.</string>
+    <string name="current_title">Jetzt: %1$s (%2$s)</string>
+    <string name="status_paused">pausiert</string>
+    <string name="status_playing">läuft</string>
+    <string name="adding">Wird hinzugefügt: %1$s …</string>
+    <string name="added">Hinzugefügt: %1$s</string>
+    <string name="command_sent">Befehl gesendet.</string>
+    <string name="request_failed">Fehler: %1$s</string>
+    <string name="previous">Zurück</string>
+    <string name="play_pause">Play/Pause</string>
+    <string name="next">Weiter</string>
+    <string name="clear">Leeren</string>
+</resources>
