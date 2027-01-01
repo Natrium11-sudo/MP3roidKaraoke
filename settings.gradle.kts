@@ -26,3 +26,7 @@ dependencyResolutionManagement {
 
 rootProject.name = "MP3roidKaraoke"
 include(":app")
+include(":core")
+include(":playback")
+include(":tv")
+include(":companion")
